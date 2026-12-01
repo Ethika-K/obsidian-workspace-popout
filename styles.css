@@ -1,0 +1,97 @@
+/* 새 창 왼쪽 사이드바 — Obsidian 1.15.1 app.css의 .mod-primary-split(왼쪽 사이드바) 규칙을 같은 변수로 옮긴 것.
+ * 새 창 안은 .mod-root 규칙(본문 탭 모양)이 먼저 걸리므로 선택자를 .workspace .mod-root .workspace-tabs.wp-sidebar로 올려 이긴다. */
+
+/* 칸: 사이드바처럼 px 고정 폭 · 보조 배경 */
+.workspace .mod-root .workspace-tabs.wp-sidebar {
+  flex: 0 0 var(--wp-sidebar-width, 300px) !important;
+  background-color: var(--background-secondary);
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar.is-wp-collapsed {
+  display: none !important;
+}
+
+/* 탭 줄 */
+.workspace .mod-root .workspace-tabs.wp-sidebar > .workspace-tab-header-container {
+  background-color: var(--sidebar-tab-container-background);
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container-inner {
+  padding: 1px 0px 7px;
+  margin: 6px 0px 0px;
+  gap: 3px;
+  min-width: auto;
+  overflow: visible;
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-new-tab,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-tab-list {
+  display: none;
+}
+
+/* 탭 머리: 아이콘만 · 둥근 네모 */
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container .workspace-tab-header {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: auto;
+  max-width: none;
+  box-shadow: none;
+  background-color: transparent;
+  padding: 0px;
+  margin: 0px;
+  border-radius: var(--tab-radius);
+  corner-shape: var(--tab-corner-shape);
+  container-type: normal;
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container .workspace-tab-header::before,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container .workspace-tab-header::after,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-inner::after {
+  display: none;
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container .workspace-tab-header:hover,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container .workspace-tab-header.is-active,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container .workspace-tab-header.has-active-menu {
+  background-color: var(--background-modifier-hover);
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-inner {
+  padding: 0px 6px;
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-inner-icon {
+  display: flex;
+  padding: 0px;
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-inner-icon .svg-icon {
+  --icon-size: var(--icon-m);
+  --icon-stroke: var(--icon-m-stroke-width);
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header.has-active-menu .workspace-tab-header-inner-icon,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header:active .workspace-tab-header-inner-icon {
+  opacity: var(--icon-opacity-active);
+  color: var(--icon-color-focused);
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-inner-title {
+  display: var(--sidebar-tab-text-display);
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-close-button,
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-tab-header-status-container {
+  display: none !important;
+}
+
+/* 내용: 보기 머리 숨김 · 배경 투명(칸의 보조 배경이 보이게) */
+.workspace .mod-root .workspace-tabs.wp-sidebar .workspace-leaf {
+  background-color: transparent;
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .view-header {
+  display: none;
+}
+.workspace .mod-root .workspace-tabs.wp-sidebar .view-content {
+  background-color: transparent;
+  height: 100%;
+  overflow: auto;
+}
+
+/* 토글 버튼: 기본 사이드바 버튼과 같은 클래스 — 열림 상태 아이콘만 여기서 맞춘다 (.workspace.is-left-sidedock-open 대신) */
+.sidebar-toggle-button.wp-sidebar-toggle.is-open .sidebar-toggle-icon-inner {
+  --sidebar-left-toggle-inner-width: var(--sidebar-left-toggle-inner-width-open);
+}
+.wp-sidebar .sidebar-toggle-button.wp-sidebar-toggle {
+  padding-inline-end: var(--size-4-2);
+}

@@ -1,0 +1,10 @@
+{
+  "id": "workspace-popout",
+  "name": "Workspace Popout",
+  "version": "0.2.1",
+  "minAppVersion": "1.5.0",
+  "description": "Open a saved workspace in a new window without replacing the current layout, and give popout windows their own file explorer sidebar.",
+  "author": "Ethika-K",
+  "authorUrl": "https://github.com/Ethika-K",
+  "isDesktopOnly": true
+}
